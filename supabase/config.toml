@@ -1,0 +1,7 @@
+# Supabase CLI project config (only the parts Compass relies on). Run `supabase link` to attach
+# the hosted project; values here apply to `supabase functions deploy` and local tooling.
+
+[functions.submit-daily]
+# The function verifies the session JWT itself (getClaims), which also works with the new
+# asymmetric signing keys; the gateway check is therefore not required.
+verify_jwt = false

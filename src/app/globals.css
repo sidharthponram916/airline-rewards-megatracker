@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * "Flight instrument" theme: cool slate and navy, a dark instrument-panel header and bezel,
+ * cyan for the instructed heading/target (the plan), signal yellow for the player's own track.
+ */
+:root {
+  --bg: #f5f7fa;
+  --surface: #e9eef4;
+  --ink: #0b1324;
+  --muted: #526077;
+  --line: #d5dde8;
+  --line-strong: #a8b4c5;
+  --grid: rgba(11, 19, 36, 0.06);
+  /* Instrument panel (header, compass bezel): dark in both themes. */
+  --panel: #0d1526;
+  --panel-ink: #e6edf7;
+  --panel-muted: #8a99b0;
+  --panel-line: #243149;
+  /* Primary accent: the instruction / heading / target. */
+  --signal: #0891b2;
+  --signal-ink: #0e7490;
+  --on-signal: #ffffff;
+  /* The player's own track. */
+  --track: #b45309;
+  --track-ink: #92400e;
+  --ok: #047857;
+  --rate-exceptional: #047857;
+  --rate-great: #16a34a;
+  --rate-good: #ca8a04;
+  --rate-off: #ea580c;
+  --rate-lost: #dc2626;
+  --map-land: #dde4ec;
+  --map-border: #f5f7fa;
+  --map-water: #f5f7fa;
+  /* Route colours validated with the dataviz palette checker (CVD ΔE ≥ 16, contrast ≥ 3:1 on land);
+     also distinguished by dashed-vs-solid strokes, marker shapes and a legend. */
+  --route-intended: #0784a3;
+  --route-player: #b45309;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0a0f1a;
+  --surface: #121a29;
+  --ink: #e6edf7;
+  --muted: #8a99b0;
+  --line: #1e293b;
+  --line-strong: #334155;
+  --grid: rgba(148, 163, 184, 0.07);
+  --panel: #060a13;
+  --panel-ink: #e6edf7;
+  --panel-muted: #7b8aa3;
+  --panel-line: #1e293b;
+  --signal: #22d3ee;
+  --signal-ink: #67e8f9;
+  --on-signal: #04111a;
+  --track: #facc15;
+  --track-ink: #fde047;
+  --ok: #34d399;
+  --rate-exceptional: #34d399;
+  --rate-great: #4ade80;
+  --rate-good: #facc15;
+  --rate-off: #fb923c;
+  --rate-lost: #f87171;
+  --map-land: #1a2436;
+  --map-border: #0a0f1a;
+  --map-water: #0a0f1a;
+  --route-intended: #0891b2;
+  --route-player: #ca8a04;
+  color-scheme: dark;
+}
+
+/* Instrument panels are always dark, so they always use the bright accent. */
+.dark-panel {
+  --signal: #22d3ee;
+  --signal-ink: #67e8f9;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-panel: var(--panel);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-line: var(--panel-line);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --color-on-signal: var(--on-signal);
+  --color-track: var(--track);
+  --color-track-ink: var(--track-ink);
+  --color-ok: var(--ok);
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+html {
+  background-color: var(--bg);
+  /* Faint plotting grid, like a nav display. */
+  background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--signal) 30%, transparent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, #050912 55%, transparent);
+}
+
+dialog[open] {
+  animation: dialog-in 160ms ease-out;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

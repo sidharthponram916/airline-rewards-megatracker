@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. Old links land on the hub.
+/practice  /  302
+/play/*    /  302
