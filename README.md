@@ -431,7 +431,7 @@ and day wins, so totals can't be faked or retried. Guesses are never readable by
 
 **Security model** (`supabase/migrations/…_daily_leaderboards.sql`): leaderboards and profiles are
 publicly readable (guesses excluded by column grants); clients can only change their own display
-name; all result writes go through the service-role-only function. The leaderboard query is a
+name; all result writes go through the service-role-only function. Every new account gets a unique generated name (`Navigator-…`) and is asked once, after first sign-in, to choose their own. `profiles.name_chosen` records that; a database trigger sets it, so clients can't fake it. Names are 3–20 characters and unique ignoring case, enforced by a check constraint and a unique index. The leaderboard query is a
 single read served by the index on `(date, region, total desc, completed_at)`.
 
 ### Deploy steps

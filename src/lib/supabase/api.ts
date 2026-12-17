@@ -69,9 +69,16 @@ export async function fetchLeaderboard(client: SupabaseClient, region: Region, d
   });
 }
 
-export async function fetchDisplayName(client: SupabaseClient, userId: string): Promise<string | null> {
-  const { data } = await client.from("profiles").select("display_name").eq("id", userId).maybeSingle();
-  return (data as { display_name: string } | null)?.display_name ?? null;
+export interface Profile {
+  displayName: string;
+  /** False until the player has picked their own name (new accounts get a generated default). */
+  nameChosen: boolean;
+}
+
+export async function fetchProfile(client: SupabaseClient, userId: string): Promise<Profile | null> {
+  const { data } = await client.from("profiles").select("display_name, name_chosen").eq("id", userId).maybeSingle();
+  const row = data as { display_name: string; name_chosen: boolean } | null;
+  return row ? { displayName: row.display_name, nameChosen: row.name_chosen } : null;
 }
 
 /** Returns an error message, or null on success. */
