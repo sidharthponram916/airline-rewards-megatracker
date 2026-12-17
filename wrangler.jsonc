@@ -1,7 +1,7 @@
 
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "airline-rewards-megatracker",
+  "name": "compass-beta",
   "compatibility_date": "2026-12-17",
   "assets": {
     "directory": "./out"
